@@ -7,6 +7,9 @@ export const en = {
     privacy: 'Privacy',
     terms: 'Terms of Service',
   },
+  legal: {
+    contents: 'Contents',
+  },
   hero: {
     title: 'Custom IT Solutions & Workspace Setups',
     subtitle: 'Transform your business with cutting-edge technology.',
@@ -125,10 +128,10 @@ export const en = {
   privacy: {
     title: 'Privacy Policy',
     // Template literal (backticks): allows real line breaks and unescaped double quotes.
-    // To display the line breaks when rendering, use `white-space: pre-line` (Tailwind: `whitespace-pre-line`).
-    content: `Privacy Policy of Giacatec and its applications
-
-Data controller: Juan Pablo Giacalone, trading as "Giacatec"
+    // LegalContent parses this copy into semantic blocks, so keep these conventions:
+    // blank lines separate paragraphs, "1. Title" / "1.1. Title" lines become headings,
+    // lines starting with "•" become bullet lists, and consecutive "1. item" lines become ordered lists.
+    content: `Data controller: Juan Pablo Giacalone, trading as "Giacatec"
 Effective date: December 2, 2026
 Last updated: December 2, 2026
 
@@ -331,7 +334,89 @@ Website: giacatec.com.ar`
   },
   terms: {
     title: 'Terms of Service',
-    content: 'By using Giacatec services, you agree to these terms. Please read them carefully.'
+    // Same block conventions as the privacy policy: blank lines separate blocks,
+    // "1. Title" lines become headings, "•" lines become bullets and consecutive
+    // "1. item" lines become ordered lists.
+    content: `Last updated: December 2, 2026
+
+1. Acceptance of the terms
+
+These Terms of Service ("Terms") govern your access to and use of the websites, applications, bots, integrations and digital services provided by Juan Pablo Giacalone, trading as "Giacatec" ("Giacatec", "we", "us" or "our") (collectively, the "Services"). By accessing or using the Services, you agree to be bound by these Terms. If you do not agree, please do not use the Services.
+
+These Terms are complemented by our Privacy Policy, which explains how we process personal data.
+
+2. Description of the Services
+
+Giacatec provides IT consulting, Google Workspace migrations, custom software development, AI automation, integrations with third-party platforms (including Meta's platforms) and related technology services. The scope, deliverables, timelines and fees of each engagement are set out in the corresponding proposal, quote or statement of work.
+
+We may modify, suspend or discontinue features of the Services at any time, especially when necessary for security, maintenance, legal compliance or platform requirements.
+
+3. Accounts and access
+
+• You must provide accurate and complete information when creating an account or requesting access.
+• You are responsible for keeping your credentials confidential and for all activity carried out under your account.
+• You must notify us immediately of any unauthorized access or security incident.
+• Access to certain features may depend on permissions granted by third-party platforms such as Meta; if you revoke those permissions, some features may stop working.
+
+4. Acceptable use
+
+You agree not to:
+
+• Use the Services for unlawful, fraudulent or deceptive purposes.
+• Violate the rights of third parties, including intellectual property, privacy or publicity rights.
+• Send spam, unsolicited messages or content that violates the policies of Meta or other platforms.
+• Attempt to gain unauthorized access to systems, data or accounts.
+• Interfere with the operation, security or integrity of the Services.
+• Use the Services to develop or train competing products without our written authorization.
+
+5. Client responsibilities
+
+If you use the Services to communicate with your own customers or contacts, you are responsible for obtaining the necessary consents and legal bases, and for complying with applicable messaging, privacy and consumer-protection laws and with the policies of the relevant platforms.
+
+6. Intellectual property
+
+The Services, including software, source code, designs, documentation, trademarks and content owned by Giacatec, are protected by intellectual property laws. Unless expressly agreed in writing, we retain all rights over our pre-existing materials, tools and know-how. Deliverables created specifically for a client are governed by the corresponding agreement.
+
+You retain ownership of the content and data you provide. You grant us a limited license to use that content only to provide and improve the Services, in accordance with our Privacy Policy and the permissions you grant.
+
+7. Third-party services
+
+The Services may integrate with or link to third-party products and platforms, including Meta's platforms. Those services are governed by their own terms and privacy policies. We are not responsible for their availability, content or practices.
+
+8. Fees and payment
+
+Where applicable, fees, payment schedules and taxes are set out in the corresponding proposal or agreement. Unless agreed otherwise, invoices are payable within the period indicated and the Services may be suspended for non-payment.
+
+9. Limitation of liability
+
+The Services are provided on an "as is" and "as available" basis, except as expressly agreed in writing. To the maximum extent permitted by law, Giacatec will not be liable for indirect, incidental, special, consequential or punitive damages, or for loss of profits, revenue, data or business opportunities, arising from the use of or inability to use the Services.
+
+Nothing in these Terms excludes liability that cannot be excluded under applicable law, including consumer rights recognized by Argentine Law 24,240.
+
+10. Indemnity
+
+You agree to indemnify and hold Giacatec harmless from claims, damages, liabilities and expenses arising from your misuse of the Services, your content, or your breach of these Terms or third-party policies.
+
+11. Privacy
+
+Our processing of personal data is described in our Privacy Policy. By using the Services, you acknowledge that you have read it.
+
+12. Changes to the Terms
+
+We may update these Terms from time to time. We will publish the current version with its effective date and, if the changes are material, we will notify you by email or through a prominent notice in the Services. Continued use after the changes are published constitutes acceptance of the new version.
+
+13. Governing law and jurisdiction
+
+These Terms are governed by the laws of the Argentine Republic. For any dispute, the parties submit to the competent ordinary courts of the city of Mar del Plata, Buenos Aires Province, without prejudice to the rights that correspond to consumers under applicable law.
+
+14. Contact
+
+If you have questions about these Terms, contact us:
+
+Giacatec – Juan Pablo Giacalone
+Email: jp@giacatec.com.ar
+Address: Mar del Plata, Buenos Aires, Argentina
+Website: giacatec.com.ar`,
   },
   footer: {
     rights: 'All rights reserved.',

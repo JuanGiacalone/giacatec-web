@@ -7,6 +7,9 @@ export const es = {
     privacy: 'Privacidad',
     terms: 'Términos de Servicio',
   },
+  legal: {
+    contents: 'Contenido',
+  },
   hero: {
     title: 'Soluciones a medida que te ayudan a crecer',
     subtitle: 'Transforma tu negocio con IA.',
@@ -125,10 +128,10 @@ export const es = {
   privacy: {
     title: 'Política de Privacidad',
     // Texto en template literal (backticks): permite saltos de línea reales y comillas dobles sin escapar.
-    // Para que los saltos de línea se vean al renderizar, usá `white-space: pre-line` (Tailwind: `whitespace-pre-line`).
-    content: `Política de Privacidad de Giacatec y sus aplicaciones
-
-Titular: Juan Pablo Giacalone, bajo el nombre comercial "Giacatec"
+    // LegalContent parsea este texto en bloques semánticos, así que mantené estas convenciones:
+    // las líneas en blanco separan párrafos, las líneas "1. Título" / "1.1. Título" se vuelven encabezados,
+    // las líneas que empiezan con "•" se vuelven listas y las líneas "1. ítem" consecutivas se vuelven listas numeradas.
+    content: `Titular: Juan Pablo Giacalone, bajo el nombre comercial "Giacatec"
 Fecha de entrada en vigencia: 2 de diciembre de 2026
 Última actualización: 2 de diciembre de 2026
 
@@ -249,7 +252,7 @@ De acuerdo con la Ley 25.326 de Protección de los Datos Personales de la Repúb
 • No ser objeto de decisiones automatizadas con efectos jurídicos significativos basadas únicamente en tratamientos automatizados.
 • Presentar un reclamo ante la autoridad de control.
 
-Para ejercer estos derechos, enviá un correo a [COMPLETAR – email de privacidad] indicando tu nombre, el correo o identificador asociado a tu cuenta y el derecho que querés ejercer. Podemos pedirte información adicional para verificar tu identidad. Responderemos dentro de los plazos legales (10 días corridos para acceso y 5 días hábiles para rectificación, actualización o supresión, conforme la normativa argentina).
+Para ejercer estos derechos, enviá un correo a jp@giacatec.com.ar indicando tu nombre, el correo o identificador asociado a tu cuenta y el derecho que querés ejercer. Podemos pedirte información adicional para verificar tu identidad. Responderemos dentro de los plazos legales (10 días corridos para acceso y 5 días hábiles para rectificación, actualización o supresión, conforme la normativa argentina).
 
 Aviso de la autoridad de control (Argentina): "El titular de los datos personales tiene la facultad de ejercer el derecho de acceso a los mismos en forma gratuita a intervalos no inferiores a seis meses, salvo que se acredite un interés legítimo al efecto, conforme lo establecido en el artículo 14, inciso 3 de la Ley N° 25.326. La AGENCIA DE ACCESO A LA INFORMACIÓN PÚBLICA, en su carácter de Órgano de Control de la Ley N° 25.326, tiene la atribución de atender las denuncias y reclamos que se interpongan con relación al incumplimiento de las normas sobre protección de datos personales." Más información: www.argentina.gob.ar/aaip.
 
@@ -272,11 +275,11 @@ Al revocar el acceso, la Aplicación dejará de recibir nuevos datos y Meta nos 
 
 Opción B – Solicitud por correo electrónico:
 
-Enviá un mensaje a [COMPLETAR – email de privacidad] con el asunto "Eliminación de datos", indicando tu nombre y el correo o ID de usuario asociado. Te confirmaremos la recepción y la ejecución de la eliminación. También te proporcionaremos un código de confirmación para que puedas consultar el estado de tu solicitud.
+Enviá un mensaje a jp@giacatec.com.ar con el asunto "Eliminación de datos", indicando tu nombre y el correo o ID de usuario asociado. Te confirmaremos la recepción y la ejecución de la eliminación. También te proporcionaremos un código de confirmación para que puedas consultar el estado de tu solicitud.
 
 Opción C – Estado de la solicitud:
 
-Podés consultar el estado de tu solicitud de eliminación en: [COMPLETAR – URL de estado de eliminación, si se implementa].
+Podés consultar el estado de tu solicitud de eliminación en cualquier momento escribiendo a jp@giacatec.com.ar e indicando tu código de confirmación.
 
 11. Cookies y tecnologías similares
 
@@ -302,7 +305,7 @@ Ninguna transmisión por Internet ni sistema de almacenamiento es completamente 
 
 13. Menores de edad
 
-Nuestras Aplicaciones están dirigidas a personas mayores de 18 años y no están destinadas a menores de 13 años (ni a la edad mínima exigida por la ley local o por las plataformas de Meta). No recopilamos de forma intencional datos de menores. Si tomamos conocimiento de que hemos recopilado datos de un menor sin el consentimiento válido de sus representantes legales, los eliminaremos. Si creés que un menor nos ha proporcionado información, escribinos a [COMPLETAR – email de privacidad].
+Nuestras Aplicaciones están dirigidas a personas mayores de 18 años y no están destinadas a menores de 13 años (ni a la edad mínima exigida por la ley local o por las plataformas de Meta). No recopilamos de forma intencional datos de menores. Si tomamos conocimiento de que hemos recopilado datos de un menor sin el consentimiento válido de sus representantes legales, los eliminaremos. Si creés que un menor nos ha proporcionado información, escribinos a jp@giacatec.com.ar.
 
 14. Enlaces y servicios de terceros
 
@@ -331,7 +334,89 @@ Sitio web: giacatec.com.ar`
   },
   terms: {
     title: 'Términos de Servicio',
-    content: 'Al utilizar los servicios de Giacatec, aceptas estos términos. Por favor, léelos cuidadosamente.'
+    // Mismas convenciones que la política de privacidad: las líneas en blanco separan bloques,
+    // las líneas "1. Título" se vuelven encabezados, las líneas "•" se vuelven viñetas y
+    // las líneas "1. ítem" consecutivas se vuelven listas numeradas.
+    content: `Última actualización: 2 de diciembre de 2026
+
+1. Aceptación de los términos
+
+Estos Términos de Servicio ("Términos") regulan el acceso y uso de los sitios web, aplicaciones, bots, integraciones y servicios digitales provistos por Juan Pablo Giacalone, bajo el nombre comercial "Giacatec" ("Giacatec", "nosotros" o "nuestro") (en conjunto, los "Servicios"). Al acceder o utilizar los Servicios, aceptás quedar sujeto a estos Términos. Si no estás de acuerdo, te pedimos que no utilices los Servicios.
+
+Estos Términos se complementan con nuestra Política de Privacidad, que explica cómo tratamos los datos personales.
+
+2. Descripción de los Servicios
+
+Giacatec brinda servicios de consultoría IT, migraciones a Google Workspace, desarrollo de software a medida, automatización con IA, integraciones con plataformas de terceros (incluidas las plataformas de Meta) y servicios tecnológicos relacionados. El alcance, las entregas, los plazos y los honorarios de cada proyecto se establecen en la propuesta, cotización o acuerdo de trabajo correspondiente.
+
+Podemos modificar, suspender o discontinuar funcionalidades de los Servicios en cualquier momento, especialmente cuando sea necesario por razones de seguridad, mantenimiento, cumplimiento legal o requisitos de plataforma.
+
+3. Cuentas y acceso
+
+• Debés proporcionar información precisa y completa al crear una cuenta o solicitar acceso.
+• Sos responsable de mantener la confidencialidad de tus credenciales y de toda la actividad realizada con tu cuenta.
+• Debés notificarnos de inmediato cualquier acceso no autorizado o incidente de seguridad.
+• El acceso a determinadas funcionalidades puede depender de permisos otorgados por plataformas de terceros como Meta; si revocás esos permisos, algunas funciones pueden dejar de funcionar.
+
+4. Uso aceptable
+
+Te comprometés a no:
+
+• Utilizar los Servicios con fines ilícitos, fraudulentos o engañosos.
+• Violar derechos de terceros, incluidos derechos de propiedad intelectual, privacidad o imagen.
+• Enviar spam, mensajes no solicitados o contenido que viole las políticas de Meta u otras plataformas.
+• Intentar obtener acceso no autorizado a sistemas, datos o cuentas.
+• Interferir con el funcionamiento, la seguridad o la integridad de los Servicios.
+• Utilizar los Servicios para desarrollar o entrenar productos competidores sin nuestra autorización escrita.
+
+5. Responsabilidades del cliente
+
+Si utilizás los Servicios para comunicarte con tus propios clientes o contactos, sos responsable de obtener los consentimientos y bases legales necesarios, y de cumplir con las leyes de mensajería, privacidad y defensa del consumidor aplicables y con las políticas de las plataformas correspondientes.
+
+6. Propiedad intelectual
+
+Los Servicios, incluidos el software, el código fuente, los diseños, la documentación, las marcas y los contenidos de titularidad de Giacatec, están protegidos por las leyes de propiedad intelectual. Salvo acuerdo expreso por escrito, conservamos todos los derechos sobre nuestros materiales, herramientas y conocimientos preexistentes. Las entregas creadas específicamente para un cliente se rigen por el acuerdo correspondiente.
+
+Vos conservás la titularidad de los contenidos y datos que nos proporcionás. Nos otorgás una licencia limitada para usar esos contenidos únicamente con el fin de prestar y mejorar los Servicios, de acuerdo con nuestra Política de Privacidad y los permisos que otorgues.
+
+7. Servicios de terceros
+
+Los Servicios pueden integrarse con productos y plataformas de terceros o contener enlaces a ellos, incluidas las plataformas de Meta. Esos servicios se rigen por sus propios términos y políticas de privacidad. No somos responsables de su disponibilidad, contenido o prácticas.
+
+8. Honorarios y pagos
+
+Cuando corresponda, los honorarios, los plazos de pago y los impuestos se establecen en la propuesta o el acuerdo correspondiente. Salvo pacto en contrario, las facturas deben abonarse dentro del plazo indicado y su incumplimiento puede dar lugar a la suspensión de los Servicios.
+
+9. Limitación de responsabilidad
+
+Los Servicios se brindan "tal como están" y "según disponibilidad", salvo acuerdo expreso por escrito. En la máxima medida permitida por la ley, Giacatec no será responsable por daños indirectos, incidentales, especiales, consecuentes o punitivos, ni por pérdida de ganancias, ingresos, datos u oportunidades comerciales, derivados del uso o de la imposibilidad de uso de los Servicios.
+
+Nada en estos Términos excluye responsabilidades que no puedan excluirse conforme la ley aplicable, incluidos los derechos de los consumidores reconocidos por la Ley 24.240.
+
+10. Indemnidad
+
+Aceptás indemnizar y mantener indemne a Giacatec frente a reclamos, daños, responsabilidades y gastos derivados del uso indebido de los Servicios, de tus contenidos o del incumplimiento de estos Términos o de políticas de terceros.
+
+11. Privacidad
+
+El tratamiento de datos personales se describe en nuestra Política de Privacidad. Al utilizar los Servicios, declarás haberla leído.
+
+12. Cambios en los Términos
+
+Podemos actualizar estos Términos periódicamente. Publicaremos la versión vigente con su fecha de entrada en vigencia y, si los cambios son sustanciales, te lo notificaremos por correo electrónico o mediante un aviso destacado en los Servicios. El uso continuado luego de la publicación de los cambios implica la aceptación de la nueva versión.
+
+13. Ley aplicable y jurisdicción
+
+Estos Términos se rigen por las leyes de la República Argentina. Para cualquier controversia, las partes se someten a los tribunales ordinarios competentes de la ciudad de Mar del Plata, Provincia de Buenos Aires, sin perjuicio de los derechos que correspondan a los consumidores conforme la legislación aplicable.
+
+14. Contacto
+
+Si tenés preguntas sobre estos Términos, contactanos:
+
+Giacatec – Juan Pablo Giacalone
+Correo electrónico: jp@giacatec.com.ar
+Domicilio: Mar del Plata, Buenos Aires, Argentina
+Sitio web: giacatec.com.ar`,
   },
   footer: {
     rights: 'Todos los derechos reservados.',
